@@ -129,7 +129,7 @@ export default function QuizPage() {
                 style={{ backgroundColor: report.stageInfo.color + '20' }}
               >
                 <Text 
-                  className="text-lg font-semibold"
+                  className="text-lg font-bold"
                   style={{ color: report.stageInfo.color }}
                 >
                   {report.stageInfo.title}
@@ -331,9 +331,9 @@ export default function QuizPage() {
                       <View key={index} className="bg-orange-50 rounded-xl p-3">
                         <View className="flex items-center gap-2 mb-1">
                           <View 
-                            className="px-2 py-1 rounded text-xs font-medium"
+                            className="px-2 py-1 rounded text-xs font-bold"
                             style={{ 
-                              backgroundColor: risk.level === '高' ? '#EF4444' : risk.level === '中' ? '#F59E0B' : '#10B981',
+                              backgroundColor: risk.level === '高' ? '#DC2626' : risk.level === '中' ? '#D97706' : '#059669',
                               color: 'white'
                             }}
                           >
@@ -353,13 +353,13 @@ export default function QuizPage() {
             {/* 成功关键要素 */}
             <Card className="mb-4">
               <CardContent className="p-4">
-                <Text className="block text-base font-semibold text-gray-900 mb-3">
+                <Text className="block text-base font-bold text-gray-900 mb-3">
                   成功关键要素
                 </Text>
                 <View className="flex flex-wrap gap-2">
                   {report.successFactors.map((factor, index) => (
-                    <View key={index} className="bg-primary bg-opacity-10 rounded-full px-3 py-2">
-                      <Text className="text-xs font-medium text-primary">{factor.title}</Text>
+                    <View key={index} className="bg-blue-100 rounded-full px-3 py-2">
+                      <Text className="text-sm font-semibold text-blue-800">{factor.title}</Text>
                     </View>
                   ))}
                 </View>
@@ -412,12 +412,12 @@ export default function QuizPage() {
       {/* 顶部进度 */}
       <View className="sticky top-0 bg-white shadow-sm z-10 px-4 py-3">
         <View className="flex items-center justify-between mb-2">
-          <Text className="text-sm text-gray-600">
+          <Text className="text-base font-semibold text-gray-800">
             第 {currentIndex + 1} / {TOTAL_QUESTIONS} 题
           </Text>
           <View className="flex items-center gap-2">
-            <Text className="text-lg">{categoryInfo?.icon}</Text>
-            <Text className="text-sm font-medium" style={{ color: categoryInfo?.color }}>
+            <Text className="text-xl">{categoryInfo?.icon}</Text>
+            <Text className="text-base font-bold" style={{ color: categoryInfo?.color }}>
               {categoryInfo?.name}
             </Text>
           </View>
@@ -442,13 +442,13 @@ export default function QuizPage() {
             {/* 问题类型标签 */}
             <View className="flex items-center gap-2 mb-3">
               <View 
-                className="px-2 py-1 rounded text-xs font-medium"
-                style={{ backgroundColor: (categoryInfo?.color || '#3B82F6') + '20', color: categoryInfo?.color }}
+                className="px-3 py-1 rounded text-sm font-semibold"
+                style={{ backgroundColor: (categoryInfo?.color || '#3B82F6') + '20', color: categoryInfo?.color || '#3B82F6' }}
               >
                 {currentQuestion.type === 'single' ? '单选题' : currentQuestion.type === 'multiple' ? '多选题' : '量表题'}
               </View>
               {currentQuestion.required && (
-                <Text className="text-xs text-red-500">* 必答</Text>
+                <Text className="text-sm font-semibold text-red-600">* 必答</Text>
               )}
             </View>
 
@@ -471,9 +471,9 @@ export default function QuizPage() {
                   <View
                     key={option.id}
                     onClick={() => handleOptionSelect(option.id)}
-                    className={`p-3 rounded-xl border-2 transition-all ${
+                    className={`p-4 rounded-xl border-2 transition-all ${
                       isSelected 
-                        ? 'border-primary bg-primary bg-opacity-5' 
+                        ? 'border-blue-500 bg-blue-50' 
                         : 'border-gray-200 bg-white hover:border-gray-300'
                     }`}
                   >
@@ -486,7 +486,7 @@ export default function QuizPage() {
                       ) : (
                         <View 
                           className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
-                            isSelected ? 'border-primary bg-primary' : 'border-gray-300'
+                            isSelected ? 'border-blue-500 bg-blue-500' : 'border-gray-300 bg-white'
                           }`}
                         >
                           {isSelected && (
@@ -494,7 +494,7 @@ export default function QuizPage() {
                           )}
                         </View>
                       )}
-                      <Text className={`text-sm flex-1 ${isSelected ? 'text-primary font-medium' : 'text-gray-700'}`}>
+                      <Text className={`text-base flex-1 ${isSelected ? 'text-blue-700 font-semibold' : 'text-gray-800'}`}>
                         {option.text}
                       </Text>
                     </View>
